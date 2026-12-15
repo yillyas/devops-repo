@@ -2,7 +2,11 @@
 {% block content %}
 <div class="jumbotron">
     <div class="container">
-        <h1>{{model.title}}</h1>
+        span class="badge badge-primary mb-2">{{ model.env_name }}</span>
+        <h1 class="display-4">{{ model.title }}</h1>
+        <hr class="my-3">
+        <p class="mb-1"><strong>Namespace:</strong> <code>{{ model.namespace }}</code></p>
+        <p class="mb-0"><strong>Version:</strong> <code>{{ model.version }}</code></p>
     </div>
 </div>
 {% endblock %}

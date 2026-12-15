@@ -1,7 +1,18 @@
-FROM python:3.9
+FROM python:3.12-slim AS builder
+WORKDIR /build
+COPY requirements.txt .
+RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+
+FROM python:3.12-slim
 WORKDIR /app
-COPY . .
-RUN pip install gunicorn
-RUN pip install -r requirements.txt
-ENV PORT=80
-CMD exec gunicorn --bind :$PORT --workers 1 --threads 8 main:app
+
+# Run as non-root user for Kubernetes security best practices
+RUN useradd --create-home appuser
+COPY --from=builder /install /usr/local
+COPY main.py .
+COPY templates/ ./templates/
+
+USER appuser
+EXPOSE 8080
+
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080"]

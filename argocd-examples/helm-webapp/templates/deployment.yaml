@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: frontend
-  namespace: {{ .Values.namespace | quote }}
+  namespace: {{ .Values.namespace.name }}
   labels:
     {{- include "helm-webapp.labels" . | nindent 4 }}
 spec:

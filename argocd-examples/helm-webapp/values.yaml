@@ -1,0 +1,30 @@
+replicaCount: 2
+
+namespace:
+  create: true
+  name: webapp-dev
+
+image:
+  repository: nginx
+  tag: "alpine"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 80
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    cpu: 100m
+    memory: 256Mi
+
+htmlContent: |
+  <!DOCTYPE html>
+  <html>
+    <head><title>CI/CD Helm Webapp</title></head>
+    <body><h1>Hello from Helm + Argo CD</h1></body>
+  </html>

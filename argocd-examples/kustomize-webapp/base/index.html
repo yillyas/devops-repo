@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family:sans-serif;padding:2rem">
+  <head><title>CI/CD Helm Webapp</title></head>
+  <h1 id="env">ENV: __ENV_NAME__</h1>
+  <p id="ns">Namespace: __APP_NAMESPACE__</p>
+  <script>
+    const params = new URLSearchParams(location.search);
+    if (params.get("env")) document.getElementById("env").textContent = "ENV: " + params.get("env");
+    if (params.get("ns")) document.getElementById("ns").textContent = "Namespace: " + params.get("ns");
+  </script>
+</body>
+</html>

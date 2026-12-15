@@ -4,6 +4,9 @@ namespace: webapp-dev
 resources:
   - namespace.yaml
   - ../../base
+replicas:
+  - name: frontend
+    count: 2
 patches:
   - target:
       kind: ConfigMap

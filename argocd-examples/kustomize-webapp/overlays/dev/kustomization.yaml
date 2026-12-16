@@ -30,6 +30,13 @@ patches:
         value:
           - configMapRef:
               name: webapp-config
+  - target:
+      kind: Service
+      name: frontend
+    patch: |-
+      - op: replace
+        path: /spec/ports/0/targetPort
+        value: 8080
 
 # Ref for Path:
 #spec:                                      # /spec

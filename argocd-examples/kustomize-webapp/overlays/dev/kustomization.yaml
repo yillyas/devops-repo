@@ -7,14 +7,36 @@ resources:
 replicas:
   - name: frontend
     count: 1
-
 images:
-  - name: ghcr.io/yillyas/webapp
+  - name: nginx
+    newName: ghcr.io/yillyas/webapp
     newTag: latest
-
 configMapGenerator:
   - name: webapp-config
     literals:
       - ENV_NAME=DEV
       - APP_VERSION=latest
       - POD_NAMESPACE=webapp-dev
+patches:
+  - target:
+      kind: Deployment
+      name: frontend
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/ports/0/containerPort
+        value: 8080
+      - op: add
+        path: /spec/template/spec/containers/0/envFrom
+        value:
+          - configMapRef:
+              name: webapp-config
+
+# Ref for Path:
+#spec:                                      # /spec
+#  template:                                # /template
+#    spec:                                  # /spec
+#      containers:                          # /containers
+#        - name: nginx                      # /0  (first container in the list)
+#          ports:                           # /ports
+#            - containerPort: 80            # /0/containerPort  (first port in the list)
+#          envFrom:                         # /envFrom  (added directly on container 0)

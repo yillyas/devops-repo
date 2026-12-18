@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: frontend
+  name: {{ .Values.appName | default "frontend" }}
   namespace: {{ .Values.namespace.name }}
   labels:
     {{- include "helm-webapp.labels" . | nindent 4 }}
@@ -9,11 +9,11 @@ spec:
   replicas: {{ .Values.replicaCount }}
   selector:
     matchLabels:
-      app: frontend
+      app: {{ .Values.appName | default "frontend" }}
   template:
     metadata:
       labels:
-        app: frontend
+        app: {{ .Values.appName | default "frontend" }}
         {{- include "helm-webapp.labels" . | nindent 8 }}
     spec:
       volumes:

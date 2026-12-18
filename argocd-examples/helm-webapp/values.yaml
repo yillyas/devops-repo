@@ -5,9 +5,11 @@ namespace:
   name: webapp-dev
 
 image:
-  repository: nginx
-  tag: "alpine"
+  repository: ghcr.io/yillyas/webapp
+  tag: "latest"
   pullPolicy: IfNotPresent
+
+appName: helmFrontend
 
 service:
   type: ClusterIP

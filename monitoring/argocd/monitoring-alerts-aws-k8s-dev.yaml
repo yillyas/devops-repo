@@ -9,7 +9,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/yillyas/devops-repo
-    targetRevision: feat/monitoring-baseline
+    targetRevision: main
     path: monitoring/kube-prometheus-stack/alerts
     directory:
       recurse: false

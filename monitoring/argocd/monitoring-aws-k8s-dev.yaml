@@ -16,7 +16,7 @@ spec:
         valueFiles:
           - $values/monitoring/kube-prometheus-stack/values-dev.yaml
     - repoURL: https://github.com/yillyas/devops-repo
-      targetRevision: feat/monitoring-baseline
+      targetRevision: main
       ref: values
   destination:
     server: https://3.12.73.127:6443

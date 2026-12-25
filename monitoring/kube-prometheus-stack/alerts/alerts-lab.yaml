@@ -1,0 +1,42 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: alerts-lab
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/part-of: kube-prometheus-stack
+spec:
+  groups:
+    - name: lab-baseline
+      rules:
+        - alert: NodeNotReady
+          expr: kube_node_status_condition{condition="Ready",status="true"} == 0
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Kubernetes node {{ $labels.node }} is NotReady"
+            description: "Node {{ $labels.node }} has been unready for more than 5 minutes."
+
+        - alert: PodRestartingFrequently
+          expr: increase(kube_pod_container_status_restarts_total[15m]) > 3
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Pod {{ $labels.namespace }}/{{ $labels.pod }} restarting frequently"
+            description: "Container {{ $labels.container }} restarted more than 3 times in 15 minutes."
+
+        - alert: PrometheusNearMemoryLimit
+          expr: |
+            (
+              container_memory_working_set_bytes{namespace="monitoring",pod=~"prometheus-.*",container="prometheus"}
+              /
+              container_spec_memory_limit_bytes{namespace="monitoring",pod=~"prometheus-.*",container="prometheus"}
+            ) > 0.85
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Prometheus is above 85% of its memory limit"
+            description: "Prometheus working set memory is approaching its 1536Mi limit on {{ $labels.pod }}."

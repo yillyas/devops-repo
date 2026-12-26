@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: monitoring-servicemonitors-aws-k8s-dev
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/yillyas/devops-repo
+    targetRevision: feat/cilium-servicemonitor-gitops
+    path: monitoring/kube-prometheus-stack/servicemonitors
+  destination:
+    server: https://3.12.73.127:6443
+    namespace: monitoring
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=false
+      - ServerSideApply=true

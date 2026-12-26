@@ -1,0 +1,17 @@
+{
+  "title": "Lab Cluster Overview",
+  "uid": "lab-cluster-overview",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Up Targets",
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 },
+      "targets": [
+        { "expr": "count(up == 1)" }
+      ]
+    }
+  ]
+}

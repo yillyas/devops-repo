@@ -7,7 +7,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/yillyas/devops-repo
-    targetRevision: feat/grafana-dashboards-gitops
+    targetRevision: main
     path: monitoring/kube-prometheus-stack/dashboards
   destination:
     server: https://3.12.73.127:6443

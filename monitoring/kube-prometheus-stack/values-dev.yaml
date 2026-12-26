@@ -39,6 +39,15 @@ grafana:
     existingSecret: grafana-admin-credentials
     userKey: admin-user
     passwordKey: admin-password
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+      labelValue: "1"
+      folderAnnotation: k8s-sidecar-target-folder
+      searchNamespace: ALL
+      provider:
+        foldersFromFilesStructure: false
   resources:
     limits:
       cpu: 250m

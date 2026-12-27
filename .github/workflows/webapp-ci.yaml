@@ -5,11 +5,13 @@ on:
     branches: [main]
     paths:
       - "src/webapp/**"
+      - "src/opsledger/**"
       - ".github/workflows/webapp-ci.yaml"
   pull_request:
     branches: [main]
     paths:
       - "src/webapp/**"
+      - "src/opsledger/**"
 
 env:
   REGISTRY: ghcr.io
@@ -21,6 +23,7 @@ jobs:
     permissions:
       contents: read
       packages: write
+      security-events: write
 
     steps:
       - name: Checkout repository
@@ -56,3 +59,14 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: Scan pushed image with Trivy on main merge
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: "image"
+          image-ref: "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:sha-${{ github.sha }}"
+          format: "table"
+          severity: "HIGH,CRITICAL"
+          ignore-unfixed: "true"
+          exit-code: "0"

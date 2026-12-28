@@ -1,0 +1,193 @@
+{% extends "layout.html" %}
+{% block content %}
+  <div class="row g-4">
+    <div class="col-12 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h2 class="h6 mb-0">Recent Deployments</h2>
+          <span class="badge text-bg-secondary">{{ recent_deployments | length }}</span>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-sm table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Service</th>
+                  <th scope="col">Version</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for d in recent_deployments %}
+                <tr class="{% if selected_deployment and selected_deployment.id == d.id %}table-active{% endif %}">
+                  <td><a class="link-info text-decoration-none fw-medium" href="/?deployment_id={{ d.id }}">#{{ d.id }}</a></td>
+                  <td>{{ d.service.name if d.service else d.service_id }}</td>
+                  <td><code>{{ d.version }}</code></td>
+                  <td>
+                    {% if d.status == "succeeded" %}
+                      <span class="badge text-bg-success">{{ d.status }}</span>
+                    {% elif d.status == "failed" %}
+                      <span class="badge text-bg-danger">{{ d.status }}</span>
+                    {% else %}
+                      <span class="badge text-bg-warning">{{ d.status }}</span>
+                    {% endif %}
+                  </td>
+                </tr>
+                {% else %}
+                <tr>
+                  <td colspan="4" class="text-center text-body-secondary py-4">No deployments recorded yet.</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h2 class="h6 mb-0">Open Incidents</h2>
+          <span class="badge {% if open_incidents %}text-bg-danger{% else %}text-bg-success{% endif %}">
+            {{ open_incidents | length }}
+          </span>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-sm table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Severity</th>
+                  <th scope="col">Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for inc in open_incidents %}
+                <tr>
+                  <td>#{{ inc.id }}</td>
+                  <td><span class="badge text-bg-danger text-uppercase">{{ inc.severity }}</span></td>
+                  <td>{{ inc.description }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                  <td colspan="3" class="text-center text-body-secondary py-4">No open incidents.</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-xl-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-header">
+          <h2 class="h6 mb-0">Deployment Inspector</h2>
+        </div>
+        <div class="card-body">
+          {% if selected_deployment %}
+            <div class="mb-3">
+              <div class="fw-semibold">
+                Deployment #{{ selected_deployment.id }} — <code>{{ selected_deployment.version }}</code>
+              </div>
+              <div class="small text-body-secondary mt-1">
+                Git SHA: <code class="text-info">{{ selected_deployment.git_sha }}</code><br />
+                Duration: {{ selected_deployment.duration_ms }} ms
+              </div>
+            </div>
+
+            <h3 class="h6 border-top pt-3">Linked Incidents ({{ selected_incidents | length }})</h3>
+            {% if selected_incidents %}
+              <ul class="list-group list-group-flush mb-3">
+                {% for inc in selected_incidents %}
+                  <li class="list-group-item px-0 small">
+                    <span class="badge text-bg-secondary me-1">#{{ inc.id }}</span>
+                    <span class="badge text-bg-warning text-dark me-1">{{ inc.severity }}</span>
+                    <span class="badge {% if inc.status == 'open' %}text-bg-danger{% else %}text-bg-success{% endif %} me-1">
+                      {{ inc.status }}
+                    </span>
+                    {{ inc.description }}
+                  </li>
+                {% endfor %}
+              </ul>
+            {% else %}
+              <p class="small text-body-secondary mb-3">No incidents linked to this deployment.</p>
+            {% endif %}
+
+            <h3 class="h6 border-top pt-3">Load Test Runs ({{ selected_tests | length }})</h3>
+            {% if selected_tests %}
+              <ul class="list-group list-group-flush">
+                {% for t in selected_tests %}
+                  <li class="list-group-item px-0 small">
+                    <code>{{ t.run_id }}</code> — {{ t.scenario }}:
+                    <strong>p95={{ t.p95_ms }}ms</strong>, err={{ t.error_pct }}%
+                    <span class="badge {% if t.result == 'passed' %}text-bg-success{% elif t.result == 'failed' %}text-bg-danger{% else %}text-bg-warning{% endif %} ms-1">
+                      {{ t.result }}
+                    </span>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% else %}
+              <p class="small text-body-secondary mb-0">No load tests attached to this deployment.</p>
+            {% endif %}
+          {% else %}
+            <p class="text-body-secondary mb-0">Select a deployment to inspect its Git SHA, incidents, and load test runs.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm mt-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h2 class="h6 mb-0">Recent Load Test History</h2>
+      <span class="badge text-bg-secondary">{{ recent_tests | length }}</span>
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th scope="col">Run ID</th>
+              <th scope="col">Deployment</th>
+              <th scope="col">Scenario</th>
+              <th scope="col">RPS</th>
+              <th scope="col">p95 (ms)</th>
+              <th scope="col">Error %</th>
+              <th scope="col">Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for t in recent_tests %}
+            <tr>
+              <td><code>{{ t.run_id }}</code></td>
+              <td><a class="link-info text-decoration-none" href="/?deployment_id={{ t.deployment_id }}">#{{ t.deployment_id }}</a></td>
+              <td>{{ t.scenario }}</td>
+              <td>{{ t.achieved_rps }}</td>
+              <td>{{ t.p95_ms }}</td>
+              <td>{{ t.error_pct }}</td>
+              <td>
+                {% if t.result == "passed" %}
+                  <span class="badge text-bg-success">{{ t.result }}</span>
+                {% elif t.result == "failed" %}
+                  <span class="badge text-bg-danger">{{ t.result }}</span>
+                {% else %}
+                  <span class="badge text-bg-warning">{{ t.result }}</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="7" class="text-center text-body-secondary py-4">No load test runs recorded yet.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endblock %}

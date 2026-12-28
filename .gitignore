@@ -1,0 +1,14 @@
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# Local environment & secrets
+.env
+.env.*
+*.pem
+*.key

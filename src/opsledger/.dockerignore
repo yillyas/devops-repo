@@ -1,0 +1,22 @@
+# Virtual environments & Python artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Git & editor/OS files
+.git/
+.gitignore
+.vscode/
+.idea/
+.DS_Store
+
+# Local env, logs, and tests
+.env*
+*.log
+tests/

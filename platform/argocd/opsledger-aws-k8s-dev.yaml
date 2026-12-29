@@ -10,7 +10,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/yillyas/devops-repo.git
-    targetRevision: feat/opsledger-fastapi
+    targetRevision: main
     path: argocd-examples/kustomize-opsledger/overlay/dev
   destination:
     server: https://3.12.73.127:6443

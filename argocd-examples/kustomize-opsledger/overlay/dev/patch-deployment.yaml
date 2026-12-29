@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: opsledger
+spec:
+  template:
+    spec:
+      containers:
+        - name: opsledger
+          env:
+            - name: DB_HOST
+              value: mysql.database-dev.svc.cluster.local
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: opsledger-db-secret
+                  key: DB_USER
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: opsledger-db-secret
+                  key: DB_PASSWORD
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 5

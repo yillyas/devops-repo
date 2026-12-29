@@ -5,13 +5,11 @@ on:
     branches: [main]
     paths:
       - "src/webapp/**"
-      - "src/opsledger/**"
       - ".github/workflows/webapp-ci.yaml"
   pull_request:
     branches: [main]
     paths:
       - "src/webapp/**"
-      - "src/opsledger/**"
 
 env:
   REGISTRY: ghcr.io
@@ -73,3 +71,4 @@ jobs:
           severity: "HIGH,CRITICAL"
           ignore-unfixed: "true"
           exit-code: "0"
+

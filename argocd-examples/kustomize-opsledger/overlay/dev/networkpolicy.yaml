@@ -1,0 +1,57 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: opsledger-netpol
+  namespace: opsledger-dev
+  labels:
+    app.kubernetes.io/name: opsledger
+    app.kubernetes.io/part-of: opsledger
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: opsledger
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    # Allow ingress-nginx controller from infra namespace
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: infra
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: ingress-nginx
+      ports:
+        - protocol: TCP
+          port: 8000
+    # Allow Prometheus / kube-prometheus-stack scraping (adjust label if your stack uses another ns/label)
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: monitoring
+      ports:
+        - protocol: TCP
+          port: 8000
+  egress:
+    # Allow DNS resolution
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    # Allow MySQL runtime traffic to mysql-0 in database-dev
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: database-dev
+          podSelector:
+            matchLabels:
+              app: mysql
+      ports:
+        - protocol: TCP
+          port: 3306

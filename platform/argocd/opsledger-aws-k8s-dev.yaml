@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: opsledger-aws-k8s-dev
+  namespace: argocd
+  labels:
+    app.kubernetes.io/name: opsledger
+    app.kubernetes.io/part-of: opsledger
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/yillyas/devops-repo.git
+    targetRevision: main
+    path: argocd-examples/kustomize-opsledger/overlay/dev
+  destination:
+    server: https://3.12.73.127:6443
+    namespace: opsledger-dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

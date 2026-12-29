@@ -13,7 +13,6 @@ spec:
     targetRevision: feat/opsledger-fastapi
     path: argocd-examples/kustomize-opsledger/overlay/dev
   destination:
-    # Replace with the aws-k8s-dev API server URL registered in ArgoCD
     server: https://3.12.73.127:6443
     namespace: opsledger-dev
   syncPolicy:

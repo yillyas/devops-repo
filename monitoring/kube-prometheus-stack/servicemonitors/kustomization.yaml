@@ -3,3 +3,4 @@ kind: Kustomization
 namespace: monitoring
 resources:
   - cilium-envoy.yaml
+  - opsledger.yaml

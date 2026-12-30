@@ -1,0 +1,25 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: opsledger-alerts
+  namespace: monitoring
+spec:
+  groups:
+    - name: opsledger.rules
+      rules:
+        - alert: OpsLedgerPodNotReady
+          expr: kube_pod_status_ready{namespace="opsledger-dev",pod=~"opsledger-.*",condition="true"} == 0
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "OpsLedger pod not ready in opsledger-dev"
+        - alert: OpsLedgerHigh5xxRate
+          expr: |
+            sum(rate(http_requests_total{namespace="opsledger-dev",status=~"5..",handler!~"/healthz|/readyz"}[5m]))
+            / clamp_min(sum(rate(http_requests_total{namespace="opsledger-dev",handler!~"/healthz|/readyz"}[5m])), 0.001) > 0.05
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: "OpsLedger 5xx error rate above 5%"

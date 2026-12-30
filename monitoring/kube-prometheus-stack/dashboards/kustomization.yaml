@@ -9,3 +9,6 @@ configMapGenerator:
   - name: grafana-dash-cluster-overview
     files:
       - cluster-overview.json=json/cluster-overview.json
+  - name: grafana-dashboard-opsledger-overview
+    files:
+      - json/opsledger-overview.json

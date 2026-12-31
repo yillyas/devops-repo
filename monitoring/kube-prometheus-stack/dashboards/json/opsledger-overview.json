@@ -40,7 +40,7 @@
       },
       "targets": [
         {
-          "expr": "sum(rate(http_requests_total{namespace=\"opsledger-dev\",handler!~\"/healthz|/readyz|/metrics\"}[5m])) by (method, handler)",
+          "expr": "sum(rate(opsledger_http_requests_total{namespace=\"opsledger-dev\",path!~\"/healthz|/readyz|/metrics\"}[5m])) by (method, path)",
           "legendFormat": "{{method}} {{handler}}",
           "refId": "A"
         }
@@ -69,7 +69,7 @@
       },
       "targets": [
         {
-          "expr": "sum(rate(http_requests_total{namespace=\"opsledger-dev\",status=~\"5..\",handler!~\"/healthz|/readyz\"}[5m])) / clamp_min(sum(rate(http_requests_total{namespace=\"opsledger-dev\",handler!~\"/healthz|/readyz\"}[5m])), 0.001)",
+          "expr": "sum(rate(opsledger_http_requests_total{namespace=\"opsledger-dev\",status_code=~\"5..\",path!~\"/healthz|/readyz\"}[5m])) / clamp_min(sum(rate(opsledger_http_requests_total{namespace=\"opsledger-dev\",path!~\"/healthz|/readyz\"}[5m])), 0.001)",
           "legendFormat": "5xx rate",
           "refId": "A"
         }
@@ -96,7 +96,7 @@
       },
       "targets": [
         {
-          "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket{namespace=\"opsledger-dev\",handler!~\"/healthz|/readyz\"}[5m])) by (le, handler))",
+          "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket{namespace=\"opsledger-dev\",path!~\"/healthz|/readyz\"}[5m])) by (le, handler))",
           "legendFormat": "p95 {{handler}}",
           "refId": "A"
         }

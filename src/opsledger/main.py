@@ -66,7 +66,7 @@ async def healthz():
 
 
 @app.get("/readyz")
-async def readyz(response: Response):
+def readyz(response: Response):
     ok, detail = check_db_ready()
     if not ok:
         response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
@@ -75,7 +75,7 @@ async def readyz(response: Response):
 
 
 @app.get("/metrics")
-async def metrics(db: Session = Depends(get_db)):
+def metrics(db: Session = Depends(get_db)):
     open_count = db.scalar(select(func.count(Incident.id)).where(Incident.status == "open")) or 0
     INCIDENTS_OPEN_GAUGE.set(open_count)
     update_pool_metrics(engine.pool)
@@ -84,7 +84,7 @@ async def metrics(db: Session = Depends(get_db)):
 
 
 @app.get("/version")
-async def version():
+def version():
     return {
         "service": "opsledger",
         "version": os.getenv("APP_VERSION", "1.0.0"),
@@ -94,7 +94,7 @@ async def version():
 
 
 @app.get("/", response_class=HTMLResponse)
-async def dashboard(
+def dashboard(
     request: Request,
     deployment_id: int | None = Query(default=None),
     db: Session = Depends(get_db),

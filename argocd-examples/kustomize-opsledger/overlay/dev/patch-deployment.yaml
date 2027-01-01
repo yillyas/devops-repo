@@ -1,5 +1,4 @@
 apiVersion: apps/v1
-apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: opsledger
@@ -21,9 +20,3 @@ spec:
                 secretKeyRef:
                   name: opsledger-db-secret
                   key: DB_PASSWORD
-          readinessProbe:
-            httpGet:
-              path: /readyz
-              port: http
-            initialDelaySeconds: 5
-            periodSeconds: 5

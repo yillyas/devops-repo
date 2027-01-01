@@ -14,4 +14,4 @@ patches:
 
 images:
   - name: ghcr.io/yillyas/opsledger
-    newTag: sha-0f791c21fe1dc7b4908b37e2d6efc4d45faf4745
+    newTag: sha-dbb74c79ab252f0b66bec8027e46b07722f37f1f

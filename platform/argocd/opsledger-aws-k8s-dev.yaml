@@ -15,10 +15,18 @@ spec:
   destination:
     server: https://3.12.73.127:6443
     namespace: opsledger-dev
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      name: opsledger
+      namespace: opsledger-dev
+      jsonPointers:
+        - /spec/replicas
   syncPolicy:
     automated:
       prune: true
       selfHeal: true
     syncOptions:
+      - RespectIgnoreDifferences=true
       - CreateNamespace=true
       - ServerSideApply=true
